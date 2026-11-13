@@ -406,7 +406,10 @@ let MapObj = {
                     }
                     break;
                 case "R" :
-                    dialogObj.write("Horse Races to be Added Soon.")
+                    console.log("Start Horse Race.");
+                    dialogObj.write("Ready Set Go!");
+                    changeState("race");
+                    //dialogObj.write("Horse Races to be Added Soon.")
                     break;
                 case "D1" :
                     this.Name = "dungeon";

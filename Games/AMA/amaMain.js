@@ -7,6 +7,7 @@ function LoadGame(){
 	if (localStorage.getItem("GameVersion") == null || localStorage.getItem("GameVersion") < gameVersion){
 		if (confirm("Older Game Version Detected, click Ok to Delete Save File.\r\n Not Deleting Save Data between Game Version may cause game to crash.\r\nClick Cancel to load old save data.")){
 				localStorage.clear();
+				localStorage.setItem("GamveVersion") = gameVersion;
 		}
 	}
 	else {
@@ -86,6 +87,9 @@ function MainLoop(input){
 			case "battle":
 				BattleLoop(input);
 				break;
+			case "race":
+				RaceLoop(input);
+				break;
 			case "pause":
 				PauseLoop(input);
 				break;
@@ -114,11 +118,12 @@ function BattleLoop(input){
     }
 }
 
+function RaceLoop(input){
+	RaceInputHandler( checkInput(input) );
+}
+
 function PauseLoop(input){
     PauseMenuInputHandler(checkInput(input));
-    if (gameState == "pause"){   
-        //drawPauseMenu();
-    }
 }
 
 function NameLoop(input){
@@ -172,6 +177,9 @@ function changeState(state){
             //MapObj.undrawMap();
             drawBattle();
             break;
+        case "race":
+			drawRace();
+			break;
         case "pause":
             //menuList = pauseList;
             LoadPause();
