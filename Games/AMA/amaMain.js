@@ -1,17 +1,16 @@
 // Main Variables
 gameState = "name" //map, battle, pause, name
 var previousState = "map";
-var gameVersion = 1;
+var gameVersion = "1";
 
 function LoadGame(){
-	if (localStorage.getItem("GameVersion") == null || localStorage.getItem("GameVersion") < gameVersion){
+	if (localStorage.getItem("GameVersion") == null || Number(localStorage.getItem("GameVersion")) < Number(gameVersion) ){
+		console.log( "GameVersion " + localStorage.getItem("GameVersion") + " " + gameVersion );
 		if (confirm("Older Game Version Detected, click Ok to Delete Save File.\r\n Not Deleting Save Data between Game Version may cause game to crash.\r\nClick Cancel to load old save data.")){
-				//localStorage.clear();
-				localStorage.setItem("GamveVersion", gameVersion);
+				localStorage.clear();
+				localStorage.setItem("GameVersion", gameVersion);
 		}
-	}
-	else {
-		localStorage.setItem("GamveVersion", gameVersion);
+		console.log( "GameVersion " + localStorage.getItem("GameVersion") + " " + gameVersion );
 	}
 	//localStorage.clear();
     LoadPlayer();
