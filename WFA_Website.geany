@@ -29,8 +29,6 @@ long_line_column=72
 [files]
 current_page=0
 FILE_NAME_0=270;HTML;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FArtisanMonstersAlpha.html;0;4
-FILE_NAME_1=121;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FamaMain.js;0;4
+FILE_NAME_1=466;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FamaMain.js;0;4
 FILE_NAME_2=53595;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FamaSpells.js;0;4
-FILE_NAME_3=4653;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FWildMonsters.js;0;4
-FILE_NAME_4=25068;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FamaBattle.js;0;4
-FILE_NAME_5=16099;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FamaPlayer.js;0;4
+FILE_NAME_3=5912;Javascript;0;EUTF-8;1;1;0;%2Fhome%2Ftc%2FProjectFiles%2FWFA_Website%2FGames%2FAMA%2FamaPause.js;0;4

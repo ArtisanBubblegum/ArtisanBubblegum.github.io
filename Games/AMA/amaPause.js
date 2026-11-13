@@ -173,7 +173,7 @@ function PauseMenuInputHandler(input){
                     case "Save":
 						LoadSavePlayer("Save");
 						LoadSaveParty("Save");
-						dialogObj.write("Saved Game in Cookies.");
+						dialogObj.write("Saved Game in LocalStorage.");
 						break;
                     case "Restart": //Refreshes the Page, (Currently No Save Data to worry about.)
                         location.reload();
