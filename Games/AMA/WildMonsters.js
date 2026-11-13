@@ -102,6 +102,78 @@ var Earth_Pony = {
     }
 }
 
+var Unicorn_Pony = {
+    "Name" : "Unicorn",
+    "Genus" : "Unicorn Pony",
+    "Family" : "Beast",
+    "Age" : 1,
+    "LifeSpan" : 10950,       //How many days before a Monster starts to roll their Death Chance
+    "DeathChance" : 0.00125,  // % Chance to Die. Rolled each time age is increased over LifeSpan.
+                                // 60% Chance to die by  733 Days  ~2 Years
+                                // 90% Chance to die by 1841 Days  ~5 Years
+                                // 96% Chance to die by 2574 Days  ~7 Years
+                                // 99% Chance to die by 3682 Days ~10 Years
+    "Level" : 1,
+    "EXP" : 0,
+    "expToLevel" : 69,      // 1+( (BattleStats_Total^3) / 50 ) = expToLevel (First Level) = 1+( (15^3) / 50 ) = 68.5
+                            // expToLevel * GrowthRate = Initial expToLevel (Rounded Up)
+    "BattleStats" : {       //Total: 15
+        "HPMax" : 10,       	//+0
+        "HPCur" : 10, 
+        "MPMax" : 25,        	//+15
+        "MPCur" : 25,
+        "Attack" : 5,      		//-5
+        "Defence" : 10,     	//+0
+        "Defending": false,
+        "Wisdom" : 15,      	//+5
+        "Speed" : 8,       		//-2
+        "TurnValue" : 0,
+        "Luck" : 7,        	 	//+2
+        "Aflictions" : []
+    },
+    "GrowthStats" : {       //Total: 7 // 2 is VERY FAST, 3 is Fast, 4 is Normal, 5 is Slow, 6 is VERY SLOW
+        "HP" : 1,           	//+0
+        "MP" : 5,           	//+4
+        "Attack" : 2,       	//+1
+        "Defence" : 1,      //+0
+        "Wisdom" : 3,     	//+2
+        "Speed" : 2,        	//+1
+        "Luck" : 2,         	//-1
+        "GrowthRate" : 1.6 //(10+GrowthStats_Total)/10  =  (10+7)/10 = 1.7 //expToLevel * GrowthRate = expToLevel (next Level, round up)
+    },
+    "MagicCon" : {
+        "FireCon" : 0,
+        "EarthCon" : 0,
+        "MetalCon" : 0,
+        "WaterCon" : 0,
+        "WoodCon" : 0,
+        "VoidCon" : 1
+    },
+    "Spells" : [FireBolt,EarthBolt,MetalBolt,WaterBolt,WoodBolt,VoidBolt],
+    "LearnableSpells" : [],
+    "Tactic" : aggressiveMagical,
+    Tactics(){
+        if (Math.random() <= this.BattleStats.HPCur/this.BattleStats.HPMax){
+            this.Action = "attack";
+        }
+        else {
+            if (Math.random() <= this.BattleStats.MPCur/this.BattleStats.MPMax){
+                this.Action = Meditate;
+            }
+            else {
+                this.Action = "defend";
+            }
+        }
+    },
+    "Action" : "fight",
+    "Target" : {},
+
+    reset(){
+        this.BattleStats.HPCur = this.BattleStats.HPMax;
+        this.BattleStats.Defending = false;
+    }
+}
+
 var Giant_Rat = {
     "Name" : "Giant Rat",
     "Genus" : "Giant Rat",

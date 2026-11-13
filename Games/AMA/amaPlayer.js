@@ -409,12 +409,23 @@ function LoadSavePlayer(input){
 	if (input == "Load"){
 		playerString = localStorage.getItem("PlayerData");
 		PlayerBase = JSON.parse(playerString);
-		console.log(PlayerBase.Name);
 		Player.populate(PlayerBase);
 		Player.Tactic = aggressivePhysical;
+		Player.inventory = [];
+		console.log("Loading " + Number(localStorage.getItem("PlayerInventorySize")) + " items.");
+		for (i=0 ; i < Number(localStorage.getItem("PlayerInventorySize")) ; i++) {
+			Player.inventory.push( itemIDList[Number( localStorage.getItem("PlayerItem"+i) )] );
+			console.log("Loading: " + i + "." + Player.inventory[i].ID + Player.inventory[i].Name);
+		}
 	}
 	else if (input == "Save"){
-		localStorage.setItem("PlayerData", JSON.stringify(this.Player));
+		localStorage.setItem( "PlayerInventorySize", JSON.stringify(Player.inventory.length) );
+		console.log("Saving " + Player.inventory.length + " items.");
+		for (i=0 ; i < Player.inventory.length ; i++){
+			localStorage.setItem( "PlayerItem"+i, Player.inventory[i].ID );
+			console.log("Saved Item: " + i + "." + Player.inventory[i].ID + Player.inventory[i].Name);
+		}
+		localStorage.setItem( "PlayerData", JSON.stringify(Player) );
 	}
 	else {
 		console.log("amaPlayer: Error: Invalid Input on LoadSavePlayer() " + input );

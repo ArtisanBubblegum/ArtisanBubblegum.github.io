@@ -96,10 +96,10 @@ var Ally1 = {
         }
         this.LearnableSpells = [];
         for (const SpellIndex in target.LearnableSpells){
-            console.log("adding spell to learnable spells :" + target.LearnableSpells[SpellIndex].Name);
+            console.log(this.Name + "adding spell to learnable spells :" + target.LearnableSpells[SpellIndex].Name);
             this.LearnableSpells.push(target.LearnableSpells[SpellIndex]);
         }
-        console.log("Total Learnable Spells " + this.LearnableSpells.length);
+        console.log(this.Name + "Total Learnable Spells " + this.LearnableSpells.length);
         this.Tactic = target.Tactic;
     },
     reset(){
@@ -361,18 +361,18 @@ function getStatusText(mon) {
 
 function LoadParty(){
     PartyList.push({...Ally1});
-    //PartyList[0].BattleStats = {...Ally1.BattleStats};
-    //PartyList[0].GrowthStats = {...Ally1.GrowthStats};
-    //PartyList[0].MagicCon = {...Ally1.MagicCon};
+    PartyList[0].BattleStats = {...Ally1.BattleStats};
+    PartyList[0].GrowthStats = {...Ally1.GrowthStats};
+    PartyList[0].MagicCon = {...Ally1.MagicCon};
     PartyList[0].populate(Earth_Pony);
 	PartyList[0].Name = "George";
     PartyList[0].Target = "";
     
     PartyList.push({...Ally1});
-    //PartyList[1].BattleStats = {...Ally1.BattleStats};
-    //PartyList[1].GrowthStats = {...Ally1.GrowthStats};
-    //PartyList[1].MagicCon = {...Ally1.MagicCon};
-	PartyList[1].populate(Earth_Pony);
+    PartyList[1].BattleStats = {...Ally1.BattleStats};
+    PartyList[1].GrowthStats = {...Ally1.GrowthStats};
+    PartyList[1].MagicCon = {...Ally1.MagicCon};
+	PartyList[1].populate(Unicorn_Pony);
     PartyList[1].Name = "Mortus";
     PartyList[1].Target = "";
 }
@@ -381,18 +381,43 @@ function LoadSaveParty(input){
 	if (input == "Load"){
 		ally1String = localStorage.getItem("Ally1Data");
 		ally1Base = JSON.parse(ally1String);
+		ally1Base.Spells = [];
+		console.log("Loading " + Number(localStorage.getItem("Ally1SpellSize")) + " spells.");
+		for (i=0 ; i < Number(localStorage.getItem("Ally1SpellSize")) ; i++) {
+			ally1Base.Spells.push( spellIDList[Number( localStorage.getItem("Ally1Spell"+i) )] );
+			console.log("Loading: " + i + "." + ally1Base.Spells[i].ID + ally1Base.Spells[i].Name);
+		}
 		console.log(ally1Base);
 		PartyList[0].populate(ally1Base);
 		PartyList[0].Tactic = aggressivePhysical;
 	
 		ally2String = localStorage.getItem("Ally2Data");
 		ally2Base = JSON.parse(ally2String);
+		ally2Base.Spells = [];
+		console.log("Loading " + Number(localStorage.getItem("Ally2SpellSize")) + " spells.");
+		for (i=0 ; i < Number(localStorage.getItem("Ally2SpellSize")) ; i++) {
+			ally2Base.Spells.push( spellIDList[Number( localStorage.getItem("Ally2Spell"+i) )] );
+			console.log("Loading: " + i + "." + ally2Base.Spells[i].ID + ally2Base.Spells[i].Name);
+		}
 		console.log(ally2Base);
 		PartyList[1].populate(ally2Base);
-		PartyList[1].Tactic = aggressivePhysical;
+		PartyList[1].Tactic = aggressiveMagical;
 	}
 	else if (input == "Save"){
+		localStorage.setItem( "Ally1SpellSize", JSON.stringify(PartyList[0].Spells.length) );
+		console.log("Saving " + PartyList[0].Spells.length + " Spells.");
+		for (i=0 ; i < PartyList[0].Spells.length ; i++){
+			localStorage.setItem( "Ally1Spell"+i, PartyList[0].Spells[i].ID );
+			console.log("Saved Spell: " + i + "." + PartyList[0].Spells[i].ID + PartyList[0].Spells[i].Name);
+		}
 		localStorage.setItem("Ally1Data", JSON.stringify(this.PartyList[0]));
+		
+		localStorage.setItem( "Ally2SpellSize", JSON.stringify(PartyList[1].Spells.length) );
+		console.log("Saving " + PartyList[1].Spells.length + " Spells.");
+		for (i=0 ; i < PartyList[1].Spells.length ; i++){
+			localStorage.setItem( "Ally2Spell"+i, PartyList[1].Spells[i].ID );
+			console.log("Saved Spell: " + i + "." + PartyList[1].Spells[i].ID + PartyList[1].Spells[i].Name);
+		}
 		localStorage.setItem("Ally2Data", JSON.stringify(this.PartyList[1]));
 	}
 	else {

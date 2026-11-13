@@ -88,6 +88,9 @@ var aggressiveMagical ={
                 bestChoice = bestSpell;
             }
         }
+        else {
+			bestChoice = "attack";
+		}
         if (mon.BattleStats.HPCur < mon.BattleStats.HPMax/2 
             && Math.random() > mon.BattleStats.HPCur/(mon.BattleStats.HPMax/2)
         ){

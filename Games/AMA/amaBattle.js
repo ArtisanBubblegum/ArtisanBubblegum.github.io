@@ -246,10 +246,15 @@ function BattleCommands(input){ //Manages Menues and gates when Turn's are Exect
                         prevList = cmdList;
                         break;
                     case "Spells":
-                        spellList = selectedAlly.Spells;
-                        menuList = spellList;
-                        selection = 0;
-                        selectingSpell = true;
+                        if (selectedAlly.Spells.length > 0){
+							spellList = selectedAlly.Spells;
+							menuList = spellList;
+							selection = 0;
+							selectingSpell = true;
+						}
+						else {
+							dialogObj.write(selectedAlly.Name + " Doesn't know any Spells.");
+						}
                         break;
                     case "Flee":
                         dialogObj.write("");
@@ -628,7 +633,9 @@ function drawMenu(){
         }
         menuText += objectToString(menuList[menuIndex]);
         if (selectingSpell && menuIndex == selection){
-            menuText += "<br>  " + menuList[menuIndex].Description;
+            dialogObj.write("");
+            dialogObj.write(menuList[menuIndex].Description);
+            //menuText += "<br>  " + menuList[menuIndex].Description;
         }
         if (menuIndex+1 <menuList.length){
 			menuText += "<br>"

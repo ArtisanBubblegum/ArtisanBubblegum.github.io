@@ -1,8 +1,11 @@
+var itemIDList = [];
+
 var GenericItem = {
     "Name" : "Generic Item",
     "Description" : "Restores 5 HP.",
     "Mass" : 1,
     "Volume" : 1,
+    "ID" : 0,
     use (target){
         if (target.BattleStats.HPCur <= 0){
             dialogObj.write("Generic Item does nothing for " + target.Name + "'s corpse.")
@@ -17,6 +20,7 @@ var GenericItem = {
         return true;
     }
 }
+itemIDList.push(GenericItem);
 
 var HealingPotion = {
     "Name" : "Healing Potion", // M=Vd
@@ -24,6 +28,7 @@ var HealingPotion = {
     "Mass" : 500, //g
     "Volume" : 500, //cm^3
     //density = g/ml
+    "ID" : 0,
     use (target){
         if (target.BattleStats.HPCur <= 0){
             dialogObj.write("A Healing Potion won't save " + target.Name + "'s corpse.")
@@ -39,6 +44,8 @@ var HealingPotion = {
         return true;
     }
 }
+itemIDList.push(HealingPotion);
+
 
 var MagicEnergyPotion = {
     "Name" : "Magic Energy Potion", // M=Vd
@@ -46,6 +53,7 @@ var MagicEnergyPotion = {
     "Mass" : 500, //g
     "Volume" : 491, //cm^3
     //density = g/ml
+    "ID" : 0,
     use (target){
         if (target.BattleStats.HPCur <= 0){
             dialogObj.write(target.Name + "'s corpse can't drink a Magic Energy Potion.")
@@ -61,13 +69,15 @@ var MagicEnergyPotion = {
         return true;
     }
 }
+itemIDList.push(MagicEnergyPotion);
 
-var RebirthCyrstal = {
+var RebirthCrystal = {
     "Name" : "Rebirth Crystal", // M=Vd
     "Description" : "After placing into a monsters corpse, a genetic clone emerges.\n Mass: 1369g \n Volume 412cm^3", // M/d=V  ---> 10kg/997m^3 ~= 0.010m^3
     "Mass" : 1369, //g
     "Volume" : 412, //cm^3
     //density = g/ml
+    "ID" : 0,
     use (target){
         if (target.BattleStats.HPCur <= 0 && target.isWild == false){
             target.reset();
@@ -80,4 +90,9 @@ var RebirthCyrstal = {
             return false;
         }
     }
+}
+itemIDList.push(RebirthCrystal);
+
+for (i=0 ; i < itemIDList.length ; i++){
+	itemIDList[i].ID = i;
 }

@@ -422,7 +422,7 @@ let MapObj = {
                             this.itemList.push(MagicEnergyPotion);
                         }
                         else {
-                            this.itemList.push(RebirthCyrstal);
+                            this.itemList.push(RebirthCrystal);
                         }
                     }
                     this.spawnItem(Math.floor((Math.random()*3) + 1), this.itemList);
@@ -441,7 +441,7 @@ let MapObj = {
                             this.itemList.push(MagicEnergyPotion);
                         }
                         else {
-                            this.itemList.push(RebirthCyrstal);
+                            this.itemList.push(RebirthCrystal);
                         }
                     }
                     this.spawnItem(Math.floor((Math.random()*3) + 1), this.itemList);

@@ -1,3 +1,5 @@
+var spellIDList = [];
+
 // function CastSpell(name, user, target){
 //     switch (name){
 //         case "Meditate":
@@ -27,7 +29,7 @@ function GetEffectiveWisdom (Mon) {
 
 var FireBolt = {
     "Name" : "Fire Bolt",
-    "Description" : "    Cost: 5mp\n" + "    Flings a Bolt made of mundane fire to burn a target.",
+    "Description" : "Cost: 5mp\n" + "Flings a Bolt made of mundane fire to burn a target.",
     Cast(user, target){
         if (typeof(target) != "object"){
             dialogObj.write("No Valid Target!");
@@ -75,6 +77,7 @@ var FireBolt = {
         return false;
     }
 }
+spellIDList.push(FireBolt);
 
 var FireT1 = {
     "Name" : "Mana Burn",
@@ -133,6 +136,7 @@ var FireT1 = {
         return false;
     }
 }
+spellIDList.push(FireT1);
 
 var FireT2 = {
     "Name" : "Arcan Combustion",
@@ -195,6 +199,7 @@ var FireT2 = {
         return false;
     }
 }
+spellIDList.push(FireT2);
 
 var FireT3 = {
     "Name" : "Essence to Ashes",
@@ -263,12 +268,13 @@ var FireT3 = {
         return false;
     }
 }
+spellIDList.push(FireT3);
 
 // --- EARTH ---
 
 var EarthBolt = {  //Giant Rat
     "Name" : "Earth Bolt",
-    "Description" : "    Cost: 5mp & 5hp\n" + "    Hardens a part of the users body into rock to be flung at the target, dealing heavy damage.",
+    "Description" : "Cost: 5mp & 5hp\n" + "Hardens a part of the users body into rock to be flung at the target, dealing heavy damage.",
     Cast(user, target){
         if (typeof(target) != "object"){
             dialogObj.write("No Valid Target!");
@@ -323,6 +329,7 @@ var EarthBolt = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthBolt);
 
 var EarthT1Def = {  //Giant Rat
     "Name" : "Harden",
@@ -372,6 +379,7 @@ var EarthT1Def = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthT1Def);
 
 var EarthT1Spd = {  //Giant Rat
     "Name" : "Refine",
@@ -421,6 +429,7 @@ var EarthT1Spd = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthT1Spd);
 
 var EarthT2Atk = {  //Giant Rat
     "Name" : "Flex",
@@ -470,6 +479,7 @@ var EarthT2Atk = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthT2Atk);
 
 var EarthT2Wis = {  //Giant Rat
     "Name" : "Ruminate",
@@ -519,6 +529,7 @@ var EarthT2Wis = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthT2Wis);
 
 var EarthT3HP = {  //Giant Rat
     "Name" : "Sanguinate Crimson",
@@ -570,6 +581,7 @@ var EarthT3HP = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthT3HP);
 
 var EarthT3MP = {  //Giant Rat
     "Name" : "Sanguinate Lazuli",
@@ -621,12 +633,13 @@ var EarthT3MP = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(EarthT3MP);
 
 // --- METAL ---
 
 var MetalBolt = {
     "Name" : "Metal Bolt",
-    "Description" : "    Cost: 5mp\n" + "    generates a glob of metal to be flung at the target, pearing through their defences.",
+    "Description" : "Cost: 5mp\n" + "Generates a glob of metal to be flung at the target, piercing through their defences.",
     Cast(user, target){
         if (typeof(target) != "object"){
             dialogObj.write("No Valid Target!");
@@ -674,6 +687,7 @@ var MetalBolt = {
         return false;
     }
 }
+spellIDList.push(MetalBolt);
 
 var MetalT1Def = {
     "Name" : "Shell Cutter",
@@ -732,6 +746,7 @@ var MetalT1Def = {
         return false;
     }
 }
+spellIDList.push(MetalT1Def);
 
 var MetalT1Atk = {
     "Name" : "Arms Cutter",
@@ -790,6 +805,7 @@ var MetalT1Atk = {
         return false;
     }
 }
+spellIDList.push(MetalT1Atk);
 
 var MetalT1Spd = {
     "Name" : "Speed Cutter",
@@ -848,6 +864,7 @@ var MetalT1Spd = {
         return false;
     }
 }
+spellIDList.push(MetalT1Spd);
 
 var MetalT1Wis = {
     "Name" : "Mind Cutter",
@@ -906,6 +923,7 @@ var MetalT1Wis = {
         return false;
     }
 }
+spellIDList.push(MetalT1Wis);
 
 var MetalT2Crit = {
     "Name" : "Metalic Surge!",
@@ -967,6 +985,7 @@ var MetalT2Crit = {
         return false;
     }
 }
+spellIDList.push(MetalT2Crit);
 
 var MetalT3Multi = {
     "Name" : "Lucky Volley",
@@ -1038,12 +1057,13 @@ var MetalT3Multi = {
         return false;
     }
 }
+spellIDList.push(MetalT3Multi);
 
 // --- WATER ---
 
 var WaterBolt = {
     "Name" : "Water Bolt",
-    "Description" : "    Cost: 5mp\n" + "    generates a bolt of water to be flung at the target, sometimes making them trip.",
+    "Description" : "Cost: 5mp\n" + "Generates a bolt of water to be flung at the target, sometimes making them trip.",
     Cast(user, target){
         if (typeof(target) != "object"){
             dialogObj.write("No Valid Target!");
@@ -1101,6 +1121,7 @@ var WaterBolt = {
         return false;
     }
 }
+spellIDList.push(WaterBolt);
 
 var WaterT1DeftoSpd = {
     "Name" : "Unburden",
@@ -1145,6 +1166,7 @@ var WaterT1DeftoSpd = {
         return false;
     }
 }
+spellIDList.push(WaterT1DeftoSpd);
 
 var WaterT1SpdtoDef = {
     "Name" : "Bulk Up",
@@ -1189,6 +1211,7 @@ var WaterT1SpdtoDef = {
         return false;
     }
 }
+spellIDList.push(WaterT1SpdtoDef);
 
 var WaterT1DeftoStr = {
     "Name" : "Lean-ing",
@@ -1233,6 +1256,7 @@ var WaterT1DeftoStr = {
         return false;
     }
 }
+spellIDList.push(WaterT1DeftoStr);
 
 var WaterT1StrtoDef = {
     "Name" : "Fortify-ing",
@@ -1277,6 +1301,7 @@ var WaterT1StrtoDef = {
         return false;
     }
 }
+spellIDList.push(WaterT1StrtoDef);
 
 var WaterT1SpdtoStr = {
     "Name" : "Slow Power",
@@ -1321,6 +1346,7 @@ var WaterT1SpdtoStr = {
         return false;
     }
 }
+spellIDList.push(WaterT1SpdtoStr);
 
 var WaterT1StrtoSpd = {
     "Name" : "Gentile Agility",
@@ -1365,6 +1391,7 @@ var WaterT1StrtoSpd = {
         return false;
     }
 }
+spellIDList.push(WaterT1StrtoSpd);
 
 var WaterT2WistoDef = {
     "Name" : "Mental Block",
@@ -1409,6 +1436,7 @@ var WaterT2WistoDef = {
         return false;
     }
 }
+spellIDList.push(WaterT2WistoDef);
 
 var WaterT2WistoSpd = {
     "Name" : "Think Fast-er",
@@ -1453,6 +1481,7 @@ var WaterT2WistoSpd = {
         return false;
     }
 }
+spellIDList.push(WaterT2WistoSpd);
 
 var WaterT2WistoStr = {
     "Name" : "Cerebral Sword",
@@ -1497,12 +1526,13 @@ var WaterT2WistoStr = {
         return false;
     }
 }
+spellIDList.push(WaterT2WistoStr);
 
 // --- WOOD ---
 
 var WoodBolt = {
     "Name" : "Wood Bolt",
-    "Description" : "    Cost: 5mp\n" + "    generates a bolt of earth to be flung at the target, draining some HP.",
+    "Description" : "Cost: 5mp\n" + "Generates a bolt of earth to be flung at the target, draining some HP.",
     Cast(user, target){
         if (typeof(target) != "object"){
             dialogObj.write("No Valid Target!");
@@ -1556,6 +1586,7 @@ var WoodBolt = {
         return false;
     }
 }
+spellIDList.push(WoodBolt);
 
 var WoodT1HP = {
     "Name" : "Drain Life",
@@ -1615,6 +1646,7 @@ var WoodT1HP = {
         return false;
     }
 }
+spellIDList.push(WoodT1HP);
 
 var WoodT1MP = {
     "Name" : "Drain Mind",
@@ -1674,6 +1706,7 @@ var WoodT1MP = {
         return false;
     }
 }
+spellIDList.push(WoodT1MP);
 
 var WoodT2Atk = {
     "Name" : "Drain Muscle",
@@ -1733,6 +1766,7 @@ var WoodT2Atk = {
         return false;
     }
 }
+spellIDList.push(WoodT2Atk);
 
 var WoodT2Spd = {
     "Name" : "Drain Blood",
@@ -1792,6 +1826,7 @@ var WoodT2Spd = {
         return false;
     }
 }
+spellIDList.push(WoodT2Spd);
 
 var WoodT3Def = {
     "Name" : "Drain Skin",
@@ -1851,6 +1886,7 @@ var WoodT3Def = {
         return false;
     }
 }
+spellIDList.push(WoodT3Def);
 
 var WoodT3Wis = {
     "Name" : "Drain Skin",
@@ -1910,6 +1946,7 @@ var WoodT3Wis = {
         return false;
     }
 }
+spellIDList.push(WoodT3Wis);
 
 // --- OTHER ---
 
@@ -1959,6 +1996,7 @@ var Meditate = {  //Giant Rat
         return false;
     }
 }
+spellIDList.push(Meditate);
 
 var AirBolt = {  //Carn Canary
     "Name" : "Air Bolt",
@@ -2003,9 +2041,11 @@ var AirBolt = {  //Carn Canary
         return false;
     }
 }
+spellIDList.push(AirBolt);
 
 var VoidBolt = {  //Giant Cent
     "Name" : "Void Bolt",
+    "Description" : "Cost: 7mp\n" + "Generates a bolt of void to be flung at the target, contaminating them.",
     Cast(user, target){
         if (typeof(target) != "object"){
             dialogObj.write("No Valid Target!");
@@ -2021,7 +2061,7 @@ var VoidBolt = {  //Giant Cent
             if(gameState == "battle") {drawBattle();}
             dialogObj.write(user.Name +" flings a Void Bolt at "+ target.Name +" dealing "+ amount +" damage!");
             user.addMagicCon(0, 0, 0, 0, 0, 1);
-            target.addMagicCon(0, 0, 0, 0, 0, 1);
+            target.addMagicCon(0, 0, 0, 0, 0, 2*effectiveWisdom);
         }
         else{
             dialogObj.write("Not Enough MP!")
@@ -2044,4 +2084,9 @@ var VoidBolt = {  //Giant Cent
         }
         return false;
     }
+}
+spellIDList.push(VoidBolt);
+
+for ( i=0 ; i < spellIDList.length ; i++){
+	spellIDList[i].ID = i;
 }
