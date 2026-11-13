@@ -6,12 +6,12 @@ var gameVersion = 1;
 function LoadGame(){
 	if (localStorage.getItem("GameVersion") == null || localStorage.getItem("GameVersion") < gameVersion){
 		if (confirm("Older Game Version Detected, click Ok to Delete Save File.\r\n Not Deleting Save Data between Game Version may cause game to crash.\r\nClick Cancel to load old save data.")){
-				localStorage.clear();
-				localStorage.setItem("GamveVersion") = gameVersion;
+				//localStorage.clear();
+				localStorage.setItem("GamveVersion", gameVersion);
 		}
 	}
 	else {
-		localStorage.setItem("GamveVersion") = gameVersion;
+		localStorage.setItem("GamveVersion", gameVersion);
 	}
 	//localStorage.clear();
     LoadPlayer();
