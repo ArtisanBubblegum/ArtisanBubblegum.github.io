@@ -2061,7 +2061,7 @@ var VoidBolt = {  //Giant Cent
             if(gameState == "battle") {drawBattle();}
             dialogObj.write(user.Name +" flings a Void Bolt at "+ target.Name +" dealing "+ amount +" damage!");
             user.addMagicCon(0, 0, 0, 0, 0, 1);
-            target.addMagicCon(0, 0, 0, 0, 0, 2*effectiveWisdom);
+            target.addMagicCon(0, 0, 0, 0, 0, 1*effectiveWisdom);
         }
         else{
             dialogObj.write("Not Enough MP!")

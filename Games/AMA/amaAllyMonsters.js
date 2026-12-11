@@ -262,7 +262,7 @@ var Ally1 = {
                 this.reset()
             }
         }
-        else if (this.MagicCon.Fire >= 50 && startingFire < 50){
+        else if (this.MagicCon.FireCon >= 50 && startingFire < 50){
             dialogObj.write("++ A visable steam starts to billow out from " + this.Name + ". ++")
         }
         

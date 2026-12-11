@@ -329,7 +329,7 @@ var Player = {
                 this.reset()
             }
         }
-        else if (this.MagicCon.Fire >= 50 && startingFire < 50){
+        else if (this.MagicCon.FireCon >= 50 && startingFire < 50){
             alert("A visable steam starts to billow out from " + this.Name + ".")
         }
         

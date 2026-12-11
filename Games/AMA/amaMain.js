@@ -1,5 +1,5 @@
 // Main Variables
-gameState = "name" //map, battle, pause, name
+gameState = "name" //map, battle, race, pause, name
 var previousState = "map";
 var gameVersion = "1";
 
@@ -177,7 +177,7 @@ function changeState(state){
             drawBattle();
             break;
         case "race":
-			drawRace();
+			startRace(RaceTrack001);
 			break;
         case "pause":
             //menuList = pauseList;
